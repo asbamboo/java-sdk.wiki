@@ -1,3 +1,0 @@
-home_
-
-.. _home: home
