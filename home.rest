@@ -20,7 +20,7 @@
 
 只有在配置信息正确的情况下，才能使SDK实现班布聚合平台接口对接。
 
-asbamboo.java.sdk.Configure 是这个SDK的配置信息的。你的程序运行时，首先需要初始化这个类中的成员变量。
+asbamboo.java.sdk.Configure 是这个SDK的配置信息类。你的程序运行时，首先需要初始化这个类中的成员变量。
 
  :API_URL: 接口请求的url, 默认请求平台的开发环境https://developer.asbamboo.com/api. 因此当你的程序需要正式发布时配置信息应该被修改为正式环境的url。 (重要)
 
