@@ -12,8 +12,7 @@
 
  - 以及notify通知的签名校验与序列化处理
 
-
-    
+你可以参考 https://github.com/asbamboo/java-sdk-demo 的实现来使用这份代码。
 
 签名
     是的发送到
