@@ -2,7 +2,7 @@
 ===============================
 这份开源代码是班布聚合平台对接的工具包 http://www.asbamboo.com/page/developer 。
 
- - 这个包处理了班布聚合平台对接的签名生成与认证。
+ - 这个SDK处理了班布聚合平台对接的签名生成与认证。
 
  - 实现了四个接口的对接:
     - trade.pay
@@ -12,8 +12,9 @@
 
  - 以及notify通知的签名校验与序列化处理
 
-你可以参考 https://github.com/asbamboo/java-sdk-demo 的实现来使用这份代码。
+你可以参考 https://github.com/asbamboo/java-sdk-demo 的实现来使用这个SDK。
 
-签名
-    是的发送到
+配置:
+    只有在配置信息正确的情况下，才能使SDK实现班布聚合平台接口对接。
 
+    asbamboo.java.sdk.Configure 是这个SDK的
