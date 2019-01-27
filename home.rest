@@ -35,3 +35,12 @@ asbamboo.java.sdk.Configure 是这个SDK的配置信息的。你的程序运行�
  :HTTP_REQUEST_TIMEOUT: api接口请求超时的时长（单位是毫秒），默认值30000
 
  :PROJECT_LOG_PATH: SDK打印的日志信息，默认值为System.getProperty("user.dir").concat(File.separator).concat("var").concat(File.separator).concat("project.log")，如果将它设置为null，则不打印日志。
+
+签名的使用
+-------------------------------------------------
+
+接口请求与响应值的使用
+-------------------------------------------------
+
+notify通知的使用
+-------------------------------------------------
