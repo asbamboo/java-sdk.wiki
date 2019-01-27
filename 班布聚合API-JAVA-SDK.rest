@@ -1,0 +1,3 @@
+班布聚合API JAVA SDK
+===============================
+这份开源代码是班布聚合平台对接的工具包 http://www.asbamboo.com/page/developer
