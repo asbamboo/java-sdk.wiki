@@ -36,9 +36,30 @@ asbamboo.java.sdk.Configure 是这个SDK的配置信息类。你的程序运行�
 
  :PROJECT_LOG_PATH: SDK打印的日志信息，默认值为System.getProperty("user.dir").concat(File.separator).concat("var").concat(File.separator).concat("project.log")，如果将它设置为null，则不打印日志。
 
-签名的使用
+签名Sign的使用
 -------------------------------------------------
 
+asbamboo.java.sdk.Sign 类提供了三个签名生成的方法：
+
+ - Sign.generate(HashMap<String, Object> data) 用于接口请求时生成sign参数
+  - 参数data是 HashMap<String, Object> 
+  - 方法的响应值是签名字符串 String 类型
+  - 方法会抛出异常Exception
+ - Sign.genrateByResponse(HashMap<String, Object> response) 用于校验接口响应值签名Sign
+  - 参数response，是接口响应值经过asbamboo.java.sdk.decode(接口响应值)以后得到的HashMap<String, Object>
+  - 方法的响应值是签名字符串 String 类型
+  - 方法会抛出异常Exception
+ - Sign.genrateByNotify(HttpServletRequest request) 用于校验Notify通知的签名Sign
+  - HttpServletRequest request 是notify接收的的request
+  - 方法的响应值是签名字符串 String 类型
+  - 方法会抛出异常Exception
+  - 当 notify_url 是一个带有 query string 的 url, 时需要调用Sign.genrateByNotify(HttpServletRequest request, List<String> ex_parameters),将query string部分的key通过ex_parameters传入方法，表示该参数不参数签名。如https://your_notify?your_query_type=your_query_value，需要这样请求
+    ::
+
+     List<String> ex_parameters	= new ArrayList<String>();
+     ex_parameters.add("your_query_type");
+     Sign.genrateByNotify(request, ex_parameters);
+     
 接口请求与响应值的使用
 -------------------------------------------------
 
