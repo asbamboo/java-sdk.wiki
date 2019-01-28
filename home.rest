@@ -72,10 +72,11 @@ SDK为每个接口编写了对应的request类和response类，request类用于�
  - 类名为接口名(api_name)去掉点，每个单词首字母大写+Request后缀。如接口trade.pay的类名为TradePayRequest。
  - 设置请求参数的方法为前缀set+字段名（去掉下划线并且首字母用大写）。如trade.pay接口设置channel参数, tradePayRequest.setChannel("ALIPAY_QRCD");
  - 接口的公共参数不需要设置，SDK会自动为request设置公共参数，并且自动生成签名Sign字段。
- - 大部分接口在业务参数设置完成后调用request.post()方法请求接口，request.post()方法返回一个Response。
+ - 大部分接口在业务参数设置完成后调用request.post()方法请求接口，request.post()方法返回一个 response_ 。
  - 当通过表单提交的方式请求接口，页面会发生跳转（如api_name=trade.pay,channel=ALIPAY_PC）。此时请求请求的方式有点特殊，需要使用request.submit()方法，submit方法请求后没有reponse响应，需要通过notify_url或者return_url接收notify消息，处理响应结果。
  - 无论是request.post()还是request.submit()都需要使用try{...}catch(Exception e){...}处理
 
+.. _response:
 request.post()方法，返回一个reponse响应值解析类：
  - 该类位于 package asbamboo.java.sdk.model
  - 类名为接口名(api_name)去掉点，每个单词首字母大写+Response后缀。如接口trade.pay的类名为TradePayResponse。
