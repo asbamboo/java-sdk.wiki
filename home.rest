@@ -77,6 +77,7 @@ SDK为每个接口编写了对应的request类和response类，request类用于�
  - 无论是request.post()还是request.submit()都需要使用try{...}catch(Exception e){...}处理
 
 .. _response:
+
 request.post()方法，返回一个reponse响应值解析类：
  - 该类位于 package asbamboo.java.sdk.model
  - 类名为接口名(api_name)去掉点，每个单词首字母大写+Response后缀。如接口trade.pay的类名为TradePayResponse。
