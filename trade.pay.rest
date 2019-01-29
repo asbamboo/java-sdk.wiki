@@ -51,6 +51,8 @@ trade.pay接口的请求 一般情况下使用TradePayRequest.post()方法发起
   out.flush();
   out.close();
 
+request.submit()，方法请求接口不会得到response响应值。需要通过notify_url和return_url接收Notify通知，来处理支付结果。 接口的Notify响应值_
+
 接口的response响应值
 -------------------------
 
