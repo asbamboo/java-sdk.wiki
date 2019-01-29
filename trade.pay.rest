@@ -88,5 +88,19 @@ tradePayRequest.post() 方法会返回一个 tradePayResponse 结果。tradePayR
  - public String getTotalFee() 交易金额 单位为分
  - public String getTradeStatus() 交易状态 NOPAY[尚未支付] CANCLE[取消支付] PAYFAILED[支付失败] PAYING[正在支付] PAYOK[支付成功-可退款] PAYED[支付成功-不可退款]
 
+response处理示例:
+::
+  TradePayResponse response = (TradePayResponse) request.post();
+  if(response.getIsSuccess()){
+    // 请求成功，输出二维码
+    // response.getQrCode(); 
+    // .....
+  }else{
+    // 请求失败
+    // response.getDataCode() //接口响应值code
+    // response.getMessage() //失败的原因
+    // ......
+  }
+
 接口的Notify响应值
 ---------------------------
