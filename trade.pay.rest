@@ -30,6 +30,7 @@ trade.pay接口的请求 一般情况下使用TradePayRequest.post()方法发起
     // .....
   }else{
     // 请求失败
+    // response.getDataCode() //接口响应值code
     // response.getMessage() //失败的原因
     // ......
   }
