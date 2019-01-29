@@ -19,7 +19,7 @@ TradePayRequest包含如下可以被用来设置参数的方法:
  - public void setChannel(String channel)    支付渠道，必须设置
  - public void setClientIp(String client_ip)   客户端ip，必须设置
  - public void setNotifyUrl(String notify_url) 聚合平台服务器主动通知接入应用指定的http url
- - public void setOutTradeNo(String out_trade_no) 交易编号只能是数字 必须设置
+ - public void setOutTradeNo(String out_trade_no) 交易编号 必须设置
  - public void setReturnUrl(String return_url) 聚合平台跳转到接入应用的指定url，返回参数通过get传递
  - public void setThirdPart(String third_part) 第三方支付平台的参数，请自行查阅相关支付平台相关文档中的参数列表
  - public void setTitle(String title) 交易标题 必须设置
