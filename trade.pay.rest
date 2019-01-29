@@ -69,24 +69,24 @@ request.submit()，方法请求接口不会得到response响应值。需要通�
 
 tradePayRequest.post() 方法会返回一个 tradePayResponse 结果。tradePayResponse 是 trade.pay响应值的解析类，它会把响应只json转换为 tradePayResponse 对象。tradePayResponse 具有如下可用的方法获取响应结果中的字段：
 
- - public boolean getIsSuccess()
- - public String getMessage()
- - public String getDataCode()
- - public HashMap<String, Object> getDecodedData()
- - public Integer getHttpCode()
- - public String getHttpBody()
- - public Map<String, List<String>> getHttpHeaders()
- - public String getCancelYmdhis()
- - public String getChannel()
- - public String getClientIp()
- - public String getInTradeNo()
- - public String getOutTradeNo()
- - public String getPayedYmdhis()
- - public String getPayokYmdhis()
- - public String getQrCode()
- - public String getTitle()
- - public String getTotalFee()
- - public String getTradeStatus()
+ - public boolean getIsSuccess()  HTTP code等于200,并且Response Json中code等于"0",并且Response Json中Sign值有效时返回true，其他情况都返回false。
+ - public String getMessage() HttpCode等于200时，message等于response json中的message。否则提示异常信息
+ - public String getDataCode() Response Json中的code
+ - public HashMap<String, Object> getDecodedData() Response Json，经过json decode后的结果
+ - public Integer getHttpCode() Http code
+ - public String getHttpBody() Http body应该是一个json
+ - public Map<String, List<String>> getHttpHeaders() http headers
+ - public String getCancelYmdhis()  交易取消时间
+ - public String getChannel() 支付渠道 
+ - public String getClientIp() 客户ip
+ - public String getInTradeNo() 交易编号 与支付请求的编号对应的聚合平台生成的交易编号 是一个全局唯一的编号
+ - public String getOutTradeNo() 交易编号(商户)
+ - public String getPayedYmdhis() 交易支付成功[不可退款]时间
+ - public String getPayokYmdhis() 交易支付成功[可退款]时间
+ - public String getQrCode() 二维码(买家扫商家适用),渠道类型为ALIPAY_QRCD或WXPAY_QRCD时这个字段才有意义
+ - public String getTitle() 交易标题
+ - public String getTotalFee() 交易金额 单位为分
+ - public String getTradeStatus() 交易状态 NOPAY[尚未支付] CANCLE[取消支付] PAYFAILED[支付失败] PAYING[正在支付] PAYOK[支付成功-可退款] PAYED[支付成功-不可退款]
 
 接口的Notify响应值
 ---------------------------
