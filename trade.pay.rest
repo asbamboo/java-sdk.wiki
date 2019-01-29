@@ -14,7 +14,7 @@ trade.pay接口的请求 一般情况下使用TradePayRequest.post()方法发起
 
 换句话说，在我编写这份文档的时候，如果trade.pay接口的channel参数为ALIPAY_PC或者WXPAY_H5的话，使用TradePayRequest.submit()请求接口，页面会跳转到支付宝支付页面，或者微信的支付页面。其他情况下使用TradePayRequest.post()，你会得到一个TradePayResponse响应。
 
-代码示例:
+代码示例(post方法场景):
 ::
   TradePayRequest request = new TradePayRequest();
   request.setChannel("ALIPAY_QRCD"); //支付宝买家扫商户码。
@@ -34,6 +34,22 @@ trade.pay接口的请求 一般情况下使用TradePayRequest.post()方法发起
     // response.getMessage() //失败的原因
     // ......
   }
+
+代码示例(submit方法场景):
+::
+  TradePayRequest request = new TradePayRequest();
+  request.setChannel("ALIPAY_PC"); //支付宝PC端支付。
+  request.setTitle("支付测试"); 
+  request.setClientIp("127.0.0.1");
+  request.setNotifyUrl("notify_url"); //交易支付状态变更时，通知商户的url
+  request.setReturnUrl("return_url"); //交易支付操作后，从聚合平台跳转到商户端的url
+  request.setOutTradeNo("1000000011") //商户的订单编号，必须唯一
+  request.setTotalFee("0.01"); //订单的金额
+  
+  PrintWriter out = httpServletResponse.getWriter();
+  out.write(request.submit());
+  out.flush();
+  out.close();
 
 接口的response响应值
 -------------------------
