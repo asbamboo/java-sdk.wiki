@@ -14,6 +14,17 @@ trade.pay接口的请求 一般情况下使用TradePayRequest.post()方法发起
 
 换句话说，在我编写这份文档的时候，如果trade.pay接口的channel参数为ALIPAY_PC或者WXPAY_H5的话，使用TradePayRequest.submit()请求接口，页面会跳转到支付宝支付页面，或者微信的支付页面。其他情况下使用TradePayRequest.post()，你会得到一个TradePayResponse响应。
 
+TradePayRequest包含如下可以被用来设置参数的方法:
+
+ - public void setChannel(String channel)    支付渠道，必须设置
+ - public void setClientIp(String client_ip)   客户端ip，必须设置
+ - public void setNotifyUrl(String notify_url) 聚合平台服务器主动通知接入应用指定的http url
+ - public void setOutTradeNo(String out_trade_no) 交易编号只能是数字 必须设置
+ - public void setReturnUrl(String return_url) 聚合平台跳转到接入应用的指定url，返回参数通过get传递
+ - public void setThirdPart(String third_part) 第三方支付平台的参数，请自行查阅相关支付平台相关文档中的参数列表
+ - public void setTitle(String title) 交易标题 必须设置
+ - public void setTotalFee(Integer total_fee) 交易金额 单位为分 必须设置
+
 代码示例(post方法场景):
 ::
   TradePayRequest request = new TradePayRequest();
@@ -55,6 +66,27 @@ request.submit()，方法请求接口不会得到response响应值。需要通�
 
 接口的response响应值
 -------------------------
+
+tradePayRequest.post() 方法会返回一个 tradePayResponse 结果。tradePayResponse 是 trade.pay响应值的解析类，它会把响应只json转换为 tradePayResponse 对象。tradePayResponse 具有如下可用的方法获取响应结果中的字段：
+
+ - public boolean getIsSuccess()
+ - public String getMessage()
+ - public String getDataCode()
+ - public HashMap<String, Object> getDecodedData()
+ - public Integer getHttpCode()
+ - public String getHttpBody()
+ - public Map<String, List<String>> getHttpHeaders()
+ - public String getCancelYmdhis()
+ - public String getChannel()
+ - public String getClientIp()
+ - public String getInTradeNo()
+ - public String getOutTradeNo()
+ - public String getPayedYmdhis()
+ - public String getPayokYmdhis()
+ - public String getQrCode()
+ - public String getTitle()
+ - public String getTotalFee()
+ - public String getTradeStatus()
 
 接口的Notify响应值
 ---------------------------
