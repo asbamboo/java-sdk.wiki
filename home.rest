@@ -68,6 +68,7 @@ asbamboo.java.sdk.Sign 类提供了三个签名生成的方法：
 SDK为每个接口编写了对应的request类和response类，request类用于设置请求参数，response类用于解析响应值。
 
 每个接口都有一个request请求类：
+
  - 该类位于 package asbamboo.java.sdk.model
  - 类名为接口名(api_name)去掉点，每个单词首字母大写+Request后缀。如接口trade.pay的类名为TradePayRequest。
  - 设置请求参数的方法为前缀set+字段名（去掉下划线并且首字母用大写）。如trade.pay接口设置channel参数, tradePayRequest.setChannel("ALIPAY_QRCD");
@@ -79,6 +80,7 @@ SDK为每个接口编写了对应的request类和response类，request类用于�
 .. _response:
 
 request.post()方法，返回一个reponse响应值解析类：
+
  - 该类位于 package asbamboo.java.sdk.model
  - 类名为接口名(api_name)去掉点，每个单词首字母大写+Response后缀。如接口trade.pay的类名为TradePayResponse。
  - 接收到响应值进行逻辑处理时，首先需要看reponse.getIsSuccess()是否为true。如果等于false那么本次请求是没有成功的。
@@ -89,19 +91,22 @@ request.post()方法，返回一个reponse响应值解析类：
  - response.getDecodedData()方法，获取本次请求的响应值（经过解析的后的 HashMap<String, Object>）。
  - 获取响应值中的某个字段的方法为前缀get+字段名（去掉下划线并且首字母用大写）。如trade.pay接口设置channel参数, tradePayRequest.getChannel()，该方法返回一个 String 类型的响应值。特别的，如果响应的http code不是200，那么调用get方法可能会发生异常。
 
-SDK 已经包含的接口：
- - `trade.pay`_
- - `trade.query`_
- - `trade.cancel`_
- - `trade.refund`_
-
 notify通知的使用
 -------------------------------------------------
 SDK提供了为notify通知响应结果解析的类，notify通知是接口请求时通过参数notify_url或者return_url接收的响应结果。
+
  - notify类位于package asbamboo.java.sdk.notify下
  - 类名为接口名(api_name)去掉点，每个单词首字母大写+Notify后缀。如接口trade.pay的Notify类名为TradePayNotify。
  - 获取响应值中的某个字段的方法为前缀get+字段名（去掉下划线并且首字母用大写）。如trade.pay接口设置channel参数, tradePayRequest.getChannel()，该方法返回一个 String 类型的响应值。
  - 每个每个notify类都有一个checkSign()方法。你的程序逻辑必须事前判断notify.checkSign是否等于true，确定这是由 api.asbamboo.com 给你推送的消息。
+
+
+SDK 中包含的接口：
+--------------------------
+ - `trade.pay`_
+ - `trade.query`_
+ - `trade.cancel`_
+ - `trade.refund`_
 
 .. _trade.pay: trade.pay
 .. _trade.query: trade.query
