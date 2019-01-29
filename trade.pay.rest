@@ -104,3 +104,30 @@ response处理示例:
 
 接口的Notify响应值
 ---------------------------
+
+notify响应值通过接口请求时传递的notify_url或者return_url接收。使用asbamboo.java.sdk.notify.TradePayNotify类可以解析响应结果。
+注意在使用解析结果前，先使用TradePayNotify.checkSign()方法判断签名是否有效，防止黑客发起恶意通知。
+
+asbamboo.java.sdk.notify.TradePayNotify提供了如下方法:
+
+ - public boolean checkSign() 验证签名是否有效，如果有效，那么返回 true，否则返回 false
+ - public String getCancelYmdhis()  交易取消时间
+ - public String getChannel() 支付渠道 
+ - public String getClientIp() 客户ip
+ - public String getInTradeNo() 交易编号 与支付请求的编号对应的聚合平台生成的交易编号 是一个全局唯一的编号
+ - public String getOutTradeNo() 交易编号(商户)
+ - public String getPayedYmdhis() 交易支付成功[不可退款]时间
+ - public String getPayokYmdhis() 交易支付成功[可退款]时间
+ - public String getQrCode() 二维码(买家扫商家适用),渠道类型为ALIPAY_QRCD或WXPAY_QRCD时这个字段才有意义
+ - public String getTitle() 交易标题
+ - public String getTotalFee() 交易金额 单位为分
+ - public String getTradeStatus() 交易状态 NOPAY[尚未支付] CANCLE[取消支付] PAYFAILED[支付失败] PAYING[正在支付] PAYOK[支付成功-可退款] PAYED[支付成功-不可退款]
+ - public String getSign() 响应签名
+ - public String getRandom() 响应随机数
+
+notify使用示例:
+::
+  TradePayNotify notify = new TradePayNotify(request);
+  if(notify.chheckSign()){
+    // ... 逻辑处理
+  }
