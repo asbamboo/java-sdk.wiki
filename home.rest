@@ -97,6 +97,11 @@ SDK 已经包含的接口：
 
 notify通知的使用
 -------------------------------------------------
+SDK提供了为notify通知响应结果解析的类，notify通知是接口请求时通过参数notify_url或者return_url接收的响应结果。
+ - notify类位于package asbamboo.java.sdk.notify下
+ - 类名为接口名(api_name)去掉点，每个单词首字母大写+Notify后缀。如接口trade.pay的Notify类名为TradePayNotify。
+ - 获取响应值中的某个字段的方法为前缀get+字段名（去掉下划线并且首字母用大写）。如trade.pay接口设置channel参数, tradePayRequest.getChannel()，该方法返回一个 String 类型的响应值。
+ - 每个每个notify类都有一个checkSign()方法。你的程序逻辑必须事前判断notify.checkSign是否等于true，确定这是由 api.asbamboo.com 给你推送的消息。
 
 .. _trade.pay: trade.pay
 .. _trade.query: trade.query
