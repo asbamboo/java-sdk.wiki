@@ -25,6 +25,13 @@ TradePayRequest包含如下可以被用来设置参数的方法:
  - public void setTitle(String title) 交易标题 必须设置
  - public void setTotalFee(Integer total_fee) 交易金额 单位为分 必须设置
 
+channel参数所支持的渠道：
+
+ - ALIPAY_PC
+ - ALIPAY_QRCD
+ - WXPAY_H5
+ - WXPAY_QRCD
+
 代码示例(post方法场景):
 ::
   TradePayRequest request = new TradePayRequest();
