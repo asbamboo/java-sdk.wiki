@@ -12,7 +12,7 @@ SDK为交易支付接口 trade.pay 编写的相关操作类有
 
 trade.pay接口的请求 一般情况下使用TradePayRequest.post()方法发起支付请求。但是在PC页面或者H5那种html页面的坏境中可能采用表单提交的方式请求接口，使用TradePayRequest.submit();
 
-换句话说，在我编写这份文档的时候，如果trade.pay接口的channel参数为ALIPAY_PC或者WXPAY_H5的话，使用TradePayRequest.submit()请求接口，页面会跳转到支付宝支付页面，或者微信的支付页面。其他情况下使用TradePayRequest.post()，你会得到一个TradePayResponse响应。
+换句话说(在我编写这份文档的时候)，如果trade.pay接口的channel参数为ALIPAY_PC或者WXPAY_H5的话，使用TradePayRequest.submit()请求接口，页面会跳转到支付宝支付页面，或者微信的支付页面。其他情况下使用TradePayRequest.post()，你会得到一个TradePayResponse响应。
 
 TradePayRequest包含如下可以被用来设置参数的方法:
 
