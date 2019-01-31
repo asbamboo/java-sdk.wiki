@@ -1,5 +1,4 @@
 SDK 中包含的接口：
---------------------------
  - `trade.pay`_
  - `trade.query`_
  - `trade.cancel`_
