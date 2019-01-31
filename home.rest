@@ -110,13 +110,6 @@ asbamboo.java.sdk.Sign 类提供了三个签名生成的方法：
      ex_parameters.add("your_query_type");
      Sign.genrateByNotify(request, ex_parameters);
 
-SDK 中包含的接口：
---------------------------
- - `trade.pay`_
- - `trade.query`_
- - `trade.cancel`_
- - `trade.refund`_
-
 .. _trade.pay: trade.pay
 .. _trade.query: trade.query
 .. _trade.cancel: trade.cancel
